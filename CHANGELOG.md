@@ -6,6 +6,25 @@ or a claim is involved, how it was checked.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.1.1 — 2026-12-15
+
+The first change to the library code since 0.1.0. Everything else in this
+entry changed the repository (CI, documentation), not the installed package.
+
+### Fixed
+- **Sentence segmentation now takes linear time, with identical output.**
+  `segment_sentences` used to re-scan the whole text before every period, so
+  its cost grew with the square of the input length: about 155,000 characters
+  with 5,000 headings took around 40 seconds. A caller who could send long text
+  could use that to tie up a worker (a slow-input denial of service). The check
+  now looks only at the few characters that can matter, so the same input takes
+  a few hundredths of a second, and every split is exactly what 0.1.0 produced:
+  compared on 369,348 texts and 100,000 random fragments with zero differences.
+  A new test (`tests/test_segmenter_linear.py`) pins both the identical output
+  and the time.
+
 ### Added
 - **CI** (`.github/workflows/ci.yml`). On every pull request and on pushes to
   `dev`, `qa` and `main`: the test suite on Python 3.11, 3.12 and 3.13, and

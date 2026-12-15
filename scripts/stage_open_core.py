@@ -317,7 +317,11 @@ def stage(destination: Path, *, force: bool = False) -> dict:
 # staged package's ``tekmyra.__version__`` reported the SOURCE tree's
 # release-candidate number while ``pip show`` reported 0.1.0 — two answers to
 # one question, and the wrong one was the one code reads at runtime.
-OPEN_CORE_VERSION = "0.1.0"
+#
+# 0.1.1, APPROVED BY HARI 2026-12-15: the first change to the library code
+# since 0.1.0 (linear-time sentence segmentation), per his 2026-10-20 ruling
+# that 0.1.1 waits for a library change. Kept equal to pyproject.toml.
+OPEN_CORE_VERSION = "0.1.1"
 
 
 def _pyproject() -> str:
