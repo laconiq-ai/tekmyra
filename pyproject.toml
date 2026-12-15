@@ -1,6 +1,6 @@
 [project]
 name = "tekmyra-core"
-version = "0.1.0"
+version = "0.1.1"
 authors = [{ name = "LaconIQ", email = "hello@tekmyra.ai" }]
 keywords = ["llm", "context", "compression", "prompt", "tokens"]
 # A PyPI PAGE WITH NO LINKS IS AN ORPHAN. Measured on the red-team pass:
